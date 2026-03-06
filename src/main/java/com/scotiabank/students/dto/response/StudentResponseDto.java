@@ -8,12 +8,12 @@ public class StudentResponseDto {
     private Long id;
     private String firstName;
     private String lastName;
-    private Status status;
+    private String status;
     private Integer age;
 
     public StudentResponseDto() {}
 
-    public StudentResponseDto(Long id, String firstName, String lastName, Status status, Integer age) {
+    public StudentResponseDto(Long id, String firstName, String lastName, String status, Integer age) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -24,12 +24,12 @@ public class StudentResponseDto {
     public Long getId() { return id; }
     public String getFirstName() { return firstName; }
     public String getLastName() { return lastName; }
-    public Status getStatus() { return status; }
+    public String getStatus() { return status; }
     public Integer getAge() { return age; }
 
     public void setId(Long id) { this.id = id; }
     public void setFirstName(String firstName) { this.firstName = firstName; }
     public void setLastName(String lastName) { this.lastName = lastName; }
-    public void setStatus(Status status) { this.status = status; }
+    public void setStatus(String status) { this.status = status; }
     public void setAge(Integer age) { this.age = age; }
 }

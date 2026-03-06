@@ -10,4 +10,6 @@ public interface StudentService {
     Mono<Void> createStudent(StudentRequestDto request);
 
     Flux<StudentResponseDto> getActiveStudents();
+
+    Flux<StudentResponseDto> getAllStudents();
 }

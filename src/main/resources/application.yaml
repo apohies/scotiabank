@@ -1,9 +1,10 @@
 spring:
   application:
     name: students
-  h2:
-    console:
-      enabled: true
+  r2dbc:
+    url: r2dbc:h2:mem:///studentsdb
+    username: sa
+    password:
   sql:
     init:
       mode: always

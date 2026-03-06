@@ -41,7 +41,7 @@ public class GlobalExceptionHandler {
         return new ErrorResponse(
                 LocalDateTime.now(),
                 HttpStatus.INTERNAL_SERVER_ERROR.value(),
-                "Internal Server Error",
+                "Internal Server Error Pointer",
                 ex.getMessage(),
                 exchange.getRequest().getPath().value()
         );

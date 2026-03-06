@@ -4,6 +4,7 @@ package com.scotiabank.students.controller;
 
 import com.scotiabank.students.dto.request.StudentRequestDto;
 import com.scotiabank.students.dto.response.StudentResponseDto;
+import com.scotiabank.students.models.Student;
 import com.scotiabank.students.service.StudentService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -32,4 +33,11 @@ public class StudentController {
     public Flux<StudentResponseDto> getActiveStudents() {
         return studentService.getActiveStudents();
     }
+
+    @GetMapping("/debug")
+    public Flux<StudentResponseDto> getAllStudents() {
+        return studentService.getAllStudents();
+    }
+
 }
+

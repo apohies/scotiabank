@@ -19,13 +19,14 @@ public class StudentServiceImpl implements StudentService {
         this.studentRepository = studentRepository;
     }
 
+
     @Override
     public Mono<Void> createStudent(StudentRequestDto request) {
-        return studentRepository.existsById(request.getId())
-                .flatMap(exists -> {
-                    if (exists) {
-                        return Mono.error(new DuplicateStudentException(request.getId()));
-                    }
+        return studentRepository.findById(request.getId())
+                .flatMap(existing ->
+                        Mono.<Student>error(new DuplicateStudentException(request.getId()))
+                )
+                .switchIfEmpty(Mono.defer(() -> {
                     Student student = new Student(
                             request.getId(),
                             request.getFirstName(),
@@ -34,8 +35,7 @@ public class StudentServiceImpl implements StudentService {
                             request.getAge()
                     );
                     return studentRepository.save(student);
-                })
-                .doOnSuccess(s -> System.out.println("Saved: " + s.getId()))
+                }))
                 .then();
     }
 
@@ -43,7 +43,19 @@ public class StudentServiceImpl implements StudentService {
     public Flux<StudentResponseDto> getActiveStudents() {
         return studentRepository.findAll()
                 .doOnNext(s -> System.out.println("Found: " + s.getId() + " status: " + s.getStatus()))
-                .filter(student -> Status.ACTIVE.equals(student.getStatus()))
+
+                .map(student -> new StudentResponseDto(
+                        student.getId(),
+                        student.getFirstName(),
+                        student.getLastName(),
+                        student.getStatus(),
+                        student.getAge()
+                ));
+    }
+
+    @Override
+    public Flux<StudentResponseDto> getAllStudents() {
+        return studentRepository.findAll()
                 .map(student -> new StudentResponseDto(
                         student.getId(),
                         student.getFirstName(),
