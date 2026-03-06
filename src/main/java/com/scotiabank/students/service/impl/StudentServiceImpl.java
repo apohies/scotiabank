@@ -1,6 +1,7 @@
 package com.scotiabank.students.service.impl;
 import com.scotiabank.students.dto.request.StudentRequestDto;
 import com.scotiabank.students.dto.response.StudentResponseDto;
+import com.scotiabank.students.dto.response.StudentSummary;
 import com.scotiabank.students.exception.DuplicateStudentException;
 import com.scotiabank.students.exception.StudentNotFoundException;
 import com.scotiabank.students.models.Student;
@@ -46,7 +47,7 @@ public class StudentServiceImpl implements StudentService {
     }
 
     @Override
-    public Flux<StudentResponseDto> getActiveStudents() {
+        public Flux<StudentResponseDto> getActiveStudents() {
         return studentRepository.findAll()
                 .map(student -> new StudentResponseDto(
                         student.getId(),
@@ -75,6 +76,11 @@ public class StudentServiceImpl implements StudentService {
                 .switchIfEmpty(Mono.error(new StudentNotFoundException(id)))
                 .flatMap(existing -> studentRepository.save(applyUpdates(existing, request)))
                 .then();
+    }
+
+    @Override
+    public Flux<StudentSummary> getActiveStudentsSummary() {
+        return studentRepository.findSummaryByStatus("ACTIVE");
     }
 
     private Student applyUpdates(Student existing, StudentRequestDto request) {
