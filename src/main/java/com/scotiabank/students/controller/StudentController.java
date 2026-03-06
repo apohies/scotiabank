@@ -39,5 +39,13 @@ public class StudentController {
         return studentService.getAllStudents();
     }
 
+    @PutMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public Mono<Void> updateStudent(
+            @PathVariable Long id,
+            @Valid @RequestBody StudentRequestDto request) {
+        return studentService.updateStudent(id, request);
+    }
+
 }
 

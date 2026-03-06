@@ -2,6 +2,7 @@ package com.scotiabank.students.service.impl;
 import com.scotiabank.students.dto.request.StudentRequestDto;
 import com.scotiabank.students.dto.response.StudentResponseDto;
 import com.scotiabank.students.exception.DuplicateStudentException;
+import com.scotiabank.students.exception.StudentNotFoundException;
 import com.scotiabank.students.models.Student;
 import com.scotiabank.students.models.enums.Status;
 import com.scotiabank.students.repository.StudentRepository;
@@ -42,8 +43,6 @@ public class StudentServiceImpl implements StudentService {
     @Override
     public Flux<StudentResponseDto> getActiveStudents() {
         return studentRepository.findAll()
-                .doOnNext(s -> System.out.println("Found: " + s.getId() + " status: " + s.getStatus()))
-
                 .map(student -> new StudentResponseDto(
                         student.getId(),
                         student.getFirstName(),
@@ -64,4 +63,24 @@ public class StudentServiceImpl implements StudentService {
                         student.getAge()
                 ));
     }
+
+    @Override
+    public Mono<Void> updateStudent(Long id, StudentRequestDto request) {
+        return studentRepository.findById(id)
+                .switchIfEmpty(Mono.error(new StudentNotFoundException(id)))
+                .flatMap(existing -> studentRepository.save(applyUpdates(existing, request)))
+                .then();
+    }
+
+    private Student applyUpdates(Student existing, StudentRequestDto request) {
+        existing.setFirstName(request.getFirstName());
+        existing.setLastName(request.getLastName());
+        existing.setStatus(request.getStatus());
+        existing.setAge(request.getAge());
+        existing.setNew(false);
+        return existing;
+    }
+
+
+
 }

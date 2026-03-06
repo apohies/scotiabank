@@ -12,4 +12,6 @@ public interface StudentService {
     Flux<StudentResponseDto> getActiveStudents();
 
     Flux<StudentResponseDto> getAllStudents();
+
+    Mono<Void> updateStudent(Long id, StudentRequestDto request);
 }

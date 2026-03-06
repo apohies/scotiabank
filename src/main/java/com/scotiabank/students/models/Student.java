@@ -16,6 +16,10 @@ public class Student implements Persistable<Long> {
     @Transient
     private boolean isNew = true;
 
+    public void setNew(boolean isNew) {
+        this.isNew = isNew;
+    }
+
     public Student() {}
 
     public Student(Long id, String firstName, String lastName, String status, Integer age) {
