@@ -11,11 +11,12 @@ http:
     data: |-
       {
         
-        "id": 2,
-        "firstName":"pepe",
-        "lastName":"mel",
+        "id": 1,
+        "firstName":"user1",
+        "lastName":"user2",
         "status":"ACTIVE",
         "age":10
+
       }
   auth: inherit
 

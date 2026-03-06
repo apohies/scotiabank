@@ -18,6 +18,7 @@ public class StudentRequestDto {
     private String lastName;
 
     @NotNull(message = "Status is required")
+    @Pattern(regexp = "ACTIVE|INACTIVE", message = "Status must be ACTIVE or INACTIVE")
     private String status;
 
     @NotNull(message = "Age is required")

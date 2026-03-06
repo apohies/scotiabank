@@ -7,17 +7,22 @@ import com.scotiabank.students.models.Student;
 import com.scotiabank.students.models.enums.Status;
 import com.scotiabank.students.repository.StudentRepository;
 import com.scotiabank.students.service.StudentService;
+import jakarta.validation.ValidationException;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
+
+import java.util.stream.Collectors;
 
 @Service
 public class StudentServiceImpl implements StudentService {
 
     private final StudentRepository studentRepository;
 
+
     public StudentServiceImpl(StudentRepository studentRepository) {
         this.studentRepository = studentRepository;
+
     }
 
 
@@ -80,6 +85,8 @@ public class StudentServiceImpl implements StudentService {
         existing.setNew(false);
         return existing;
     }
+
+
 
 
 
